@@ -5,10 +5,28 @@ repo holds downloads and nothing else.
 
 Xerelith is in **closed alpha**. Builds here are early, and they change often.
 
+## What Xerelith sends, and where
+
+Xerelith has no backend. We run no server, and no build of it contacts a machine
+we control. What it does send:
+
+- **Model requests**, to the provider you configured, using your credentials.
+- **Sign-in and usage checks**, to that same provider.
+- **MCP servers**, if you configure any — wherever you point them.
+- **Remote images in a transcript, only if you click one.** The app fetches it
+  for you without cookies or a referrer, but that host — **and any host it
+  redirects through** — learns your IP address. Nothing loads until you click,
+  and the Offline mode switch in Settings turns this off.
+
+Everything else stays on your machine. Opening a link or a file hands it to your
+browser or your shell, which then go wherever you pointed them.
+
+There is no telemetry, no crash reporting, no update check, and no analytics.
+Not "disabled by default" — not built.
+
 ## You need your own model provider access
 
-Xerelith has no backend. It talks to model providers using **your** credentials,
-and it never routes anything through a server we run. Before it is useful to
+It talks to model providers using **your** credentials. Before it is useful to
 you, you need one of:
 
 - an API key for Anthropic, OpenAI, Google, or another supported provider, or
