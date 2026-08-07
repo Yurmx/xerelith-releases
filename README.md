@@ -35,7 +35,10 @@ warning you do not understand.
 
 ## Check what you downloaded
 
-Every release lists a SHA-256 for each file. Compare before you install.
+Download only from this repo's Releases page. Because the builds are unsigned,
+nothing else proves where a file came from.
+
+When a release lists a SHA-256, compare it before you install.
 
 Windows PowerShell:
 
@@ -49,7 +52,7 @@ macOS or Linux:
 shasum -a 256 Xerelith.zip
 ```
 
-If the hash does not match the release notes, do not run the file, and tell us.
+If a listed hash does not match, do not run the file, and tell us.
 
 ## Reporting problems
 
