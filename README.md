@@ -1,112 +1,85 @@
-# Xerelith releases
+# Xerelith Releases
 
-Build artifacts for Xerelith. The source is private and lives elsewhere. This
-repo holds downloads and nothing else.
+Official Windows release artifacts for **Xerelith** (native GPUI desktop app). The source code is private and lives elsewhere — this repository holds release downloads and nothing else.
 
-Xerelith is in **closed alpha**. Builds here are early, and they change often.
+Xerelith is in **early access / closed alpha**. Builds update frequently as performance, polish, and provider integrations advance.
 
-*This page describes the 0.1.0-alpha builds published in this repo, as of
-2026-08-07. It is maintained by hand alongside them; if a build behaves
-differently from what is written here, the build is right and this page is
-stale — please tell us.*
+*Last updated 2026-12-08 for the `4.0.4.x` Windows release line. Maintained alongside releases; if a build behaves differently from what is written here, the build is right — please let us know.*
 
-## What Xerelith sends, and where
+---
 
-Xerelith has no backend. We run no server, and no build of it contacts a machine
-we control.
+## Download (Windows x64)
 
-**Xerelith's own process sends:**
+- **Evergreen Installer (Recommended):**
+  [Xerelith-Setup.exe](https://github.com/Yurmx/xerelith-releases/releases/latest/download/Xerelith-Setup.exe) — always points to the latest release, installs cleanly under `%LOCALAPPDATA%\Xerelith`, and supports silent in-place upgrades and clean uninstall.
+- **Portable Archive & Checksums:**
+  Browse the [Latest Release](https://github.com/Yurmx/xerelith-releases/releases/latest) for `Xerelith-<version>-win32-x64.zip`, `manifest.json`, and `latest.json`.
 
-- **Model requests**, to the provider you configured, using your credentials.
-- **Sign-in and usage checks**, to that same provider.
-- **MCP servers**, if you configure any — wherever you point them.
-- **Remote images in a transcript, only if you click one.** Nothing loads until
-  you click. The app fetches it for you without cookies or a referrer, but that
-  host — **and any host it redirects through** — learns your IP address. The
-  **Offline mode** switch in Settings turns this off.
+> **Note on "Source code (zip / tar.gz)":** GitHub automatically attaches source archive links to every Release. Because this repository contains only this `README.md`, those archives contain only this file — no application source code is hosted here.
 
-**If you sign in with a Claude or ChatGPT subscription, a second program does
-its own networking.** That route runs the vendor's own command-line tool as a
-separate process on your machine. Those tools can search the web and fetch pages
-on their own initiative while answering you — no click, and **Offline mode does
-not stop them**, because it only governs Xerelith's own process. When that
-happens you will see it in the transcript: web results and fetched pages are
-shown as their own rows. If you would rather that never happen, use an API key
-instead of a subscription.
+**macOS and Linux builds are not published yet.** Windows x64 is the active release target during early access.
 
-Everything else stays on your machine. Opening a link or a file hands it to your
-browser or your shell, which then go wherever you pointed them.
+---
 
-## Telemetry, crash reports, update checks
+## Updating Xerelith
 
-Xerelith sends **none** of these. There is no server to send them to.
+In-app updates are wired directly to this repository:
 
-Settings shows switches for Telemetry, Update checks and Crash reports, under a
-note saying enforcement is still being wired. Read that literally: those
-switches record a preference, and **nothing acts on it yet in these builds**,
-because none of the three features exists. Update checks defaults to on and
-still checks nothing. **Offline mode is different** — it is wired, and it does
-what it says.
+- Open **Settings → General → Check for updates** inside Xerelith.
+- Xerelith fetches `latest.json` over HTTPS strictly from GitHub's release hosts (`github.com` / `release-assets.githubusercontent.com` / `objects.githubusercontent.com`), downloads `Xerelith-Setup.exe`, verifies exact byte length and SHA-256 before running, and performs an in-place silent upgrade.
+- You can also re-run the evergreen [Xerelith-Setup.exe](https://github.com/Yurmx/xerelith-releases/releases/latest/download/Xerelith-Setup.exe) at any time to upgrade in place without losing your chats or settings.
 
-## You need your own model provider access
+---
 
-Xerelith talks to model providers using **your** credentials. Before it is
-useful to you, you need one of:
+## What Xerelith Sends, and Where
 
-- an API key for Anthropic, OpenAI, Google, or another supported provider, or
-- a Claude or ChatGPT subscription, **plus that vendor's command-line tool
-  already installed on your machine** — Xerelith launches it, it does not ship
-  it.
+Xerelith has no backend. We run no server, and no build sends telemetry or crash reports to a machine we control.
 
-There is no way for us to hand you access. If you do not already have provider
-credentials, Xerelith will install but will not be able to do anything.
+**Xerelith's own process only contacts:**
 
-## Alpha builds are not signed
+- **Model providers** you configure, using your own credentials.
+- **MCP servers** you configure — wherever you point them.
+- **GitHub Releases (`Yurmx/xerelith-releases`)** when you check for updates.
+- **Remote images in a transcript, only when you click one.** Nothing loads until clicked. Xerelith fetches it without cookies or a referrer, though that host (and any redirect target) sees your IP address. **Offline mode** in Settings disables this.
 
-We have not bought a code-signing certificate yet. That happens before beta.
-Until then your operating system will warn you, and the warning is expected.
+**Subscription CLI routes (Claude Code, Codex, Antigravity) run the vendor's own CLI as a separate local process.** Those CLIs manage their own sign-in, usage checks, and any web search/fetch tools they invoke — **Offline mode** governs Xerelith's own process and does not restrict external CLIs. Everything else stays local on your machine.
 
-**Windows** shows "Windows protected your PC" and hides the run button. Click
-**More info**, then **Run anyway**. The publisher will read as unknown. Some
-managed or work machines refuse regardless — that is the machine's policy, and
-there is no way around it from our side.
+### Telemetry and Crash Reports
 
-**macOS and Linux builds are not being published yet.** The build only produces
-a macOS artifact when it is built on a Mac, which has not happened. When macOS
-builds do appear they will be unsigned and un-notarized, and recent macOS
-versions have removed the old Control-click bypass — so expect them to need
-`xattr -d com.apple.quarantine`, or to wait for the signed beta.
+Xerelith sends **no telemetry and no crash reports**. There is no collection server. Local diagnostics stay on your machine unless you choose to share them.
 
-If you are not comfortable running unsigned software, wait for the beta. That is
-a reasonable thing to do and we would rather you did that than click through a
-warning you do not understand.
+---
 
-## Check what you downloaded
+## You Need Your Own Model Provider Access
 
-Download only from this repo's Releases page. Because the builds are unsigned,
-nothing else proves where a file came from.
+Xerelith talks to model providers using **your** credentials. You need at least one of:
 
-When a release lists a SHA-256, compare it before you install.
+- An API key for Anthropic, OpenAI, Google, or another supported provider, or
+- A supported subscription CLI installed and signed in on your machine (such as **Claude Code**, **Codex**, or **Antigravity**) — Xerelith launches the CLI locally and does not ship vendor accounts or credentials.
 
-Windows PowerShell:
+---
+
+## Early-Access Builds Are Currently Unsigned
+
+We have not yet enabled an Authenticode code-signing certificate for early-access builds. Until code signing is added, Windows SmartScreen will show a warning — this is expected.
+
+- On Windows, SmartScreen displays **"Windows protected your PC"** with publisher **Unknown**. Click **More info**, then **Run anyway**.
+- Some managed or corporate devices block unsigned executables by policy. If you are not comfortable running unsigned early-access software, wait for signed beta builds.
+
+---
+
+## Verify Your Download
+
+Download only from this repository's Releases page and compare the SHA-256 listed on the release before running:
 
 ```powershell
 Get-FileHash .\Xerelith-Setup.exe -Algorithm SHA256
 ```
 
-macOS or Linux:
+If the hash does not match the release notes or `latest.json`, do not run the file and report it immediately.
 
-```bash
-shasum -a 256 Xerelith.zip
-```
+---
 
-If a listed hash does not match, do not run the file, and tell us.
+## Reporting Issues & Feedback
 
-## Reporting problems
-
-Issues are turned off here. Send reports to whoever invited you to the alpha,
-and say which version you were on — the version is in Settings.
-
-## What this repo does not contain
-
-No source, no history, no issue tracker. Only files you can download.
+Issues are turned off on this distribution repository. Send bug reports or feedback through whoever invited you to early access (or the Discord channel), and include your version from **Settings → General**.
