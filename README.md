@@ -1,33 +1,33 @@
 # Xerelith Releases
 
-Official Windows release artifacts for **Xerelith** (native GPUI desktop app). The source code is private and lives elsewhere — this repository holds release downloads and nothing else.
+Official Windows release artifacts for **Xerelith** (native Rust/GPUI desktop app). The application source code is maintained in separate repositories — this repository hosts public release downloads and checksums only.
 
-Xerelith is in **early access / closed alpha**. Builds update frequently as performance, polish, and provider integrations advance.
+Xerelith is in **Early Access (`0.4.4.x`)**. Builds ship frequently as performance, polish, and provider integrations advance.
 
-*Last updated 2026-12-08 for the `4.0.4.x` Windows release line. Maintained alongside releases; if a build behaves differently from what is written here, the build is right — please let us know.*
+*Last updated 2026-12-09 for the `0.4.4.x` Windows release line. Maintained alongside releases; if a build behaves differently from what is written here, the build is right — please let us know.*
 
 ---
 
 ## Download (Windows x64)
 
 - **Evergreen Installer (Recommended):**
-  [Xerelith-Setup.exe](https://github.com/Yurmx/xerelith-releases/releases/latest/download/Xerelith-Setup.exe) — always points to the latest release, installs cleanly under `%LOCALAPPDATA%\Xerelith`, and supports silent in-place upgrades and clean uninstall.
+  [Xerelith-Setup.exe](https://github.com/Yurmx/xerelith-releases/releases/latest/download/Xerelith-Setup.exe) — always points to the latest release, installs cleanly under `%LOCALAPPDATA%\Xerelith`, and supports zero-stop silent in-place upgrades and clean uninstall.
 - **Portable Archive & Checksums:**
   Browse the [Latest Release](https://github.com/Yurmx/xerelith-releases/releases/latest) for `Xerelith-<version>-win32-x64.zip`, `manifest.json`, and `latest.json`.
 
 > **Note on "Source code (zip / tar.gz)":** GitHub automatically attaches source archive links to every Release. Because this repository contains only this `README.md`, those archives contain only this file — no application source code is hosted here.
 
-**macOS and Linux builds are not published yet.** Windows x64 is the active release target during early access.
+**macOS and Linux builds are not published yet.** Windows x64 is the active release target during Early Access.
 
 ---
 
 ## Updating Xerelith
 
-In-app updates are wired directly to this repository:
+In-app updates connect directly to this repository:
 
-- Open **Settings → General → Check for updates** inside Xerelith.
+- Use **Help → Check for Updates** or **Settings → General → Check for updates** inside Xerelith.
 - Xerelith fetches `latest.json` over HTTPS strictly from GitHub's release hosts (`github.com` / `release-assets.githubusercontent.com` / `objects.githubusercontent.com`), downloads `Xerelith-Setup.exe`, verifies exact byte length and SHA-256 before running, and performs an in-place silent upgrade.
-- You can also re-run the evergreen [Xerelith-Setup.exe](https://github.com/Yurmx/xerelith-releases/releases/latest/download/Xerelith-Setup.exe) at any time to upgrade in place without losing your chats or settings.
+- You can also re-run the evergreen [Xerelith-Setup.exe](https://github.com/Yurmx/xerelith-releases/releases/latest/download/Xerelith-Setup.exe) at any time to upgrade in place without losing your chats, workspaces, or settings.
 
 ---
 
@@ -61,7 +61,7 @@ Xerelith talks to model providers using **your** credentials. You need at least 
 
 ## Early-Access Builds Are Currently Unsigned
 
-We have not yet enabled an Authenticode code-signing certificate for early-access builds. Until code signing is added, Windows SmartScreen will show a warning — this is expected.
+We have not yet enabled an Authenticode code-signing certificate for Early Access builds (planned for `0.5.0` Public Beta). Until code signing is added, Windows SmartScreen will show a warning — this is expected.
 
 - On Windows, SmartScreen displays **"Windows protected your PC"** with publisher **Unknown**. Click **More info**, then **Run anyway**.
 - Some managed or corporate devices block unsigned executables by policy. If you are not comfortable running unsigned early-access software, wait for signed beta builds.
