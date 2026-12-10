@@ -2,9 +2,9 @@
 
 Official Windows release artifacts for **Xerelith** (native Rust/GPUI desktop app). The application source code is maintained in separate repositories — this repository hosts public release downloads and checksums only.
 
-Xerelith is in **Early Access (`0.4.4.x`)**. Builds ship frequently as performance, polish, and provider integrations advance.
+Xerelith is in **Early Access (`0.4.5.x`)**. Builds ship frequently as performance, polish, and provider integrations advance.
 
-*Last updated 2026-12-09 for the `0.4.4.x` Windows release line. Maintained alongside releases; if a build behaves differently from what is written here, the build is right — please let us know.*
+*Last updated 2026-12-10 for the `0.4.5.x` Windows release line. Maintained alongside releases; if a build behaves differently from what is written here, — please let us know.*
 
 ---
 
